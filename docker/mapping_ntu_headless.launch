@@ -1,0 +1,8 @@
+<launch>
+	<!-- Headless copy of launch/mapping_avia_ntu.launch: same config files, no rviz, no image republish
+	     (NTU-VIRAL /left/image_raw is already raw). -->
+	<rosparam command="load" file="$(find fast_livo)/config/NTU_VIRAL.yaml" />
+	<node pkg="fast_livo" type="fastlivo_mapping" name="laserMapping" output="screen" required="true">
+		<rosparam file="$(find fast_livo)/config/camera_NTU_VIRAL.yaml" />
+	</node>
+</launch>
